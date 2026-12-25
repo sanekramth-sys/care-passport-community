@@ -1,0 +1,2961 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+  <title>Care Passport v0.2.1 — FREE BETA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232A604D'/%3E%3Cpath d='M16 10c-1.8-2.2-5.2-1.3-5.2 1.6 0 2.9 5.2 6.2 5.2 6.2s5.2-3.3 5.2-6.2c0-2.9-3.4-3.8-5.2-1.6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <style>
+    /* ================================================================
+       Care Passport v0.2.1 FREE BETA — Soft Sage / Cream / Navy Design System
+       Self-contained, offline-only, WCAG 2.2 AA goal (not certification)
+       Base font: 20px+ | Touch targets: 48px+ | 320px+ reflow
+       ================================================================ */
+    :root {
+      --font-sans: "Thonburi", "Leelawadee UI", "Noto Sans Thai", "Tahoma", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-size-base: 20px;
+      --line-height: 1.6;
+
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-soft: #E9F0EB;
+      --surface-warm: #FBF4E4;
+      --navy: #162B44;
+      --navy-hover: #0F1E30;
+      --muted: #3D5166;
+      --sage: #2A604D;
+      --sage-hover: #1E493A;
+      --sage-border: #4A6C5B;
+      --border: #5E7166;
+      --warn-bg: #FBF3E0;
+      --warn-border: #856114;
+      --warn-ink: #4E370A;
+      --danger: #9B2F23;
+      --danger-bg: #FCECE9;
+      --danger-border: #9B2F23;
+      --focus-outer: #9A5A00;
+      --focus-inner: #162B44;
+      --shadow-sm: 0 2px 8px rgba(22, 43, 68, 0.06);
+      --shadow-md: 0 6px 20px rgba(22, 43, 68, 0.08);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 22px;
+    }
+
+    html[lang="zh-CN"] {
+      --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    html[lang="hi"] {
+      --font-sans: "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+    }
+
+    html[data-text-size="large"] {
+      --font-size-base: 24px;
+      --line-height: 1.62;
+    }
+
+    html[data-contrast="high"] {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF4F0;
+      --surface-warm: #FFF9D6;
+      --navy: #000000;
+      --navy-hover: #111111;
+      --muted: #111111;
+      --sage: #0B4632;
+      --sage-hover: #062D20;
+      --sage-border: #000000;
+      --border: #000000;
+      --warn-bg: #FFF6BF;
+      --warn-border: #000000;
+      --warn-ink: #000000;
+      --danger: #7A0F05;
+      --danger-bg: #FFE5E2;
+      --danger-border: #7A0F05;
+      --focus-outer: #000000;
+      --focus-inner: #FFD400;
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: var(--line-height);
+      color: var(--navy);
+      background-color: var(--bg);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 9999;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 0 0 var(--radius-sm) 0;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 0;
+      outline: 4px solid var(--focus-outer);
+      outline-offset: 2px;
+    }
+
+    /* Strong accessible focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus-outer);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--focus-inner);
+    }
+
+    /* Container */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 14px 40px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 14px;
+      position: relative;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 4px 0;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 2px solid var(--sage-border);
+      color: var(--sage);
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lang-group, .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Buttons (48px min touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--sage);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: var(--bg);
+    }
+    .btn-primary {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--sage-hover);
+      border-color: var(--sage-hover);
+    }
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+    .btn-danger {
+      background: var(--surface);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+    .btn-danger-solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+    .btn-danger-solid:hover:not(:disabled) {
+      background: #7A2319;
+    }
+    .btn-chip {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+    .btn-chip[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-block {
+      width: 100%;
+    }
+    .btn-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Demo Notice Banner */
+    .notice-banner {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      color: var(--warn-ink);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.86rem;
+    }
+    .notice-banner strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .notice-banner svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      margin-top: 18px;
+    }
+    .view.active {
+      display: block;
+    }
+
+    /* Onboarding Card */
+    .onboarding-card {
+      background: var(--surface);
+      border: 2px solid var(--sage-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .onboarding-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--surface-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sage-border);
+    }
+    .step-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .step-dot.active {
+      background: var(--sage);
+      transform: scale(1.2);
+    }
+    .onboarding-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 2px solid var(--sage-border);
+    }
+    .onboarding-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      line-height: 1.35;
+    }
+    .onboarding-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+    .onboarding-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Headings */
+    .hero {
+      margin: 18px 0 16px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .view-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .back-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .view-header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+    .view-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* 3 Large Home Cards */
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .home-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      max-width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    .home-card-1 { border-left: 8px solid var(--sage); }
+    .home-card-2 { border-left: 8px solid var(--navy); }
+    .home-card-3 { border-left: 8px solid #3C6352; }
+    .home-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+    .home-card-top > div {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .card-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 2px solid var(--sage-border);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .home-card-2 .card-icon-wrap {
+      background: #E9EEF5;
+      border-color: #4A617A;
+      color: var(--navy);
+    }
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+    .card-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      align-self: flex-start;
+    }
+
+    /* Privacy & Safety Box */
+    .safety-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .safety-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .safety-list {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
+    }
+    .utility-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--navy);
+      padding: 12px 14px;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Disclaimer strip inside sections */
+    .info-strip {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 2px solid var(--sage-border);
+      color: var(--navy);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .info-strip svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--sage);
+    }
+
+    /* Item Cards */
+    .item-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .item-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-width: 0;
+      max-width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    .item-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+    .item-meta span {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 5px;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .item-meta span svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .item-body {
+      margin: 6px 0 10px;
+      font-size: 0.94rem;
+      color: var(--navy);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .bring-list {
+      list-style: none;
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .bring-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 4px 0;
+      cursor: pointer;
+      font-size: 0.92rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .bring-label span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .bring-label input[type="checkbox"],
+    .select-label input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+    .bring-done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Forms */
+    .form-card {
+      background: var(--surface);
+      border: 2px solid var(--sage);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="time"],
+    .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+    .field input:focus-visible,
+    .field textarea:focus-visible {
+      border-color: var(--navy);
+    }
+    .field-error {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Summary Selection & Printable Sheet */
+    .select-group {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .select-group h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    .select-item {
+      border-top: 1px solid var(--border);
+      padding: 8px 0;
+    }
+    .select-item:first-of-type {
+      border-top: none;
+    }
+    .select-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      cursor: pointer;
+      padding: 6px 0;
+      min-width: 0;
+    }
+    .select-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .select-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .print-preview-wrap {
+      margin-top: 20px;
+    }
+    .print-sheet {
+      background: #FFFFFF;
+      color: #162B44;
+      border: 2px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .sheet-header {
+      border-bottom: 3px solid #162B44;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .sheet-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 2px solid #4E370A;
+      background: #FBF3E0;
+      color: #4E370A;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 6px;
+    }
+    .sheet-meta {
+      font-size: 0.84rem;
+      color: #3D5166;
+      margin-top: 4px;
+    }
+    .sheet-section {
+      margin-bottom: 14px;
+    }
+    .sheet-section h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #2A604D;
+      border-bottom: 1px solid #CBD5CE;
+      padding-bottom: 3px;
+    }
+    .sheet-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+    }
+    .sheet-list li {
+      overflow-wrap: anywhere;
+    }
+    .handwrite-box {
+      border: 1.5px solid #162B44;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .handwrite-line {
+      height: 28px;
+      border-bottom: 1px dashed #6B7B8C;
+    }
+    .sheet-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #CBD5CE;
+      font-size: 0.76rem;
+      color: #3D5166;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Inline live status banner (never obscures keyboard focus) */
+    .status-bar {
+      margin-top: 12px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid var(--navy);
+      display: none;
+    }
+    .status-bar.visible {
+      display: block;
+    }
+
+    /* Modal / Confirm Dialog */
+    dialog.confirm-dialog {
+      width: min(460px, calc(100vw - 24px));
+      border: 3px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+    }
+    dialog.confirm-dialog::backdrop {
+      background: rgba(16, 28, 44, 0.6);
+    }
+    dialog.confirm-dialog h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+    dialog.confirm-dialog p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Helper */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .text-muted { color: var(--muted); }
+    .mt-2 { margin-top: 8px; }
+    .mb-2 { margin-bottom: 8px; }
+
+    /* Responsive Desktop Enhancements */
+    @media (min-width: 640px) {
+      .app-shell { padding: 0 24px 48px; }
+      .site-header { padding: 14px 24px; }
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .toolbar-row {
+        justify-content: flex-end;
+      }
+      .home-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .home-card {
+        justify-content: space-between;
+      }
+      .home-card-top {
+        flex-direction: column;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tab-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .tab-btn {
+        justify-content: center;
+        text-align: center;
+      }
+      .onboarding-actions {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* ================================================================
+       One-Page Printable Styles (@media print)
+       ================================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.4 !important;
+      }
+      .site-header,
+      .notice-banner,
+      .onboarding-card,
+      .no-print,
+      .site-footer,
+      .status-bar,
+      .skip-link,
+      dialog {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .view {
+        display: none !important;
+      }
+      #view-summary {
+        display: block !important;
+        margin: 0 !important;
+      }
+      .print-preview-wrap {
+        margin: 0 !important;
+      }
+      .print-sheet {
+        border: 1.5px solid #000000 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 12px 16px !important;
+        page-break-inside: avoid;
+      }
+      .sheet-title {
+        font-size: 15pt !important;
+      }
+      .sheet-section {
+        margin-bottom: 10px !important;
+        page-break-inside: avoid;
+      }
+      .sheet-section h3 {
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .handwrite-line {
+        height: 22px !important;
+      }
+      .sheet-footer {
+        font-size: 8.5pt !important;
+        color: #222222 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link">ข้ามไปเนื้อหาหลัก</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-row">
+        <a href="#home" class="brand" id="brand-link" aria-label="Care Passport">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M12 8.5c-1.1-1.3-3.2-.8-3.2 1 0 1.8 3.2 3.8 3.2 3.8s3.2-2 3.2-3.8c0-1.8-2.1-2.3-3.2-1z"></path>
+            </svg>
+          </span>
+          <span>Care Passport</span>
+        </a>
+        <span class="demo-pill" id="demo-badge">v0.2.1 FREE BETA</span>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="lang-group" role="group" id="lang-group" aria-label="Language">
+          <button type="button" class="btn btn-chip" data-lang="th" aria-pressed="true">ไทย</button>
+          <button type="button" class="btn btn-chip" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="btn btn-chip" data-lang="zh-CN" aria-pressed="false">中文</button>
+          <button type="button" class="btn btn-chip" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+        <div class="a11y-group" role="group" id="a11y-group" aria-label="Display settings">
+          <button type="button" class="btn btn-chip" id="toggle-text-size" aria-pressed="false">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 7 4 4 20 4 20 7"></polyline>
+              <line x1="9" y1="20" x2="15" y2="20"></line>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+            </svg>
+            <span id="lbl-text-size">ตัวอักษรใหญ่</span>
+          </button>
+          <button type="button" class="btn btn-chip" id="toggle-contrast" aria-pressed="false">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"></path>
+            </svg>
+            <span id="lbl-contrast">คอนทราสต์สูง</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell" tabindex="-1">
+    <!-- Persistent Demo / Memory-only Banner -->
+    <aside class="notice-banner" role="note" aria-label="Demo and privacy notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 9v4"></path>
+        <path d="M12 17h.01"></path>
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      </svg>
+      <div>
+        <strong id="banner-title">ข้อมูลตัวอย่าง (Demo) เท่านั้น — ไม่บันทึก ไม่แชร์</strong>
+        <span id="banner-body">ข้อมูลเก็บในหน่วยความจำชั่วคราว เมื่อปิดหรือรีเฟรชหน้าจะหายไป กรุณาอย่ากรอกข้อมูลผู้ป่วยจริงหรือเลขบัตรประชาชน</span>
+      </div>
+    </aside>
+
+    <div id="status-bar" class="status-bar" role="status" aria-live="polite"></div>
+
+    <!-- 3-Step Onboarding -->
+    <section id="onboarding-section" class="onboarding-card" aria-labelledby="onboarding-title" hidden>
+      <div class="onboarding-progress">
+        <span class="step-badge" id="onboarding-step-label">ขั้นที่ 1 จาก 3</span>
+        <div class="step-dots" aria-hidden="true">
+          <span class="step-dot" id="dot-1"></span>
+          <span class="step-dot" id="dot-2"></span>
+          <span class="step-dot" id="dot-3"></span>
+        </div>
+      </div>
+      <div class="onboarding-icon" id="onboarding-icon" aria-hidden="true"></div>
+      <h2 id="onboarding-title"></h2>
+      <p id="onboarding-desc"></p>
+      <div class="onboarding-actions">
+        <button type="button" class="btn btn-primary" id="onboarding-next-btn"></button>
+        <button type="button" class="btn" id="onboarding-skip-btn"></button>
+      </div>
+    </section>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">เตรียมพร้อมก่อนพบแพทย์</h1>
+        <p id="home-subtitle">เลือกดู 3 เมนูใหญ่ด้านล่าง ใช้งานง่ายสำหรับผู้สูงอายุและผู้ดูแล</p>
+      </div>
+
+      <div class="home-grid">
+        <!-- Card 1: Appointments -->
+        <article class="home-card home-card-1">
+          <div class="home-card-top">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="card1-title">1. นัดหมายและของที่ต้องนำมา</h2>
+              <p class="card-desc" id="card1-desc">ดูวัน เวลา สถานที่ และติ๊กของที่ต้องเตรียม</p>
+            </div>
+          </div>
+          <span class="card-meta" id="card1-count">0 นัดหมาย</span>
+          <button type="button" class="btn btn-primary btn-block" id="go-appointments">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span id="card1-cta">เปิดนัดหมาย</span>
+          </button>
+        </article>
+
+        <!-- Card 2: Notes, Questions, Observations & Meds -->
+        <article class="home-card home-card-2">
+          <div class="home-card-top">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="card2-title">2. คำถาม โน้ต และรายการยา</h2>
+              <p class="card-desc" id="card2-desc">จดคำถามถึงแพทย์ อาการที่สังเกต และยาที่จดเองตามซอง</p>
+            </div>
+          </div>
+          <span class="card-meta" id="card2-count">0 รายการ</span>
+          <button type="button" class="btn btn-navy btn-block" id="go-notes">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span id="card2-cta">เปิดสมุดโน้ต</span>
+          </button>
+        </article>
+
+        <!-- Card 3: Summary & Print/PDF -->
+        <article class="home-card home-card-3">
+          <div class="home-card-top">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="card3-title">3. สรุปและพิมพ์ / PDF</h2>
+              <p class="card-desc" id="card3-desc">เลือกเฉพาะรายการที่ต้องการ เพื่อพิมพ์ 1 หน้าส่งต่อ</p>
+            </div>
+          </div>
+          <span class="card-meta" id="card3-count">เลือกไว้ 0 รายการ</span>
+          <button type="button" class="btn btn-primary btn-block" id="go-summary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span id="card3-cta">ดูตัวอย่างสรุป</span>
+          </button>
+        </article>
+      </div>
+
+      <!-- Privacy & Safety Info -->
+      <section class="safety-box" aria-labelledby="safety-title">
+        <h2 id="safety-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span id="safety-heading">ความเป็นส่วนตัวและข้อจำกัด</span>
+        </h2>
+        <ul class="safety-list">
+          <li id="safety-1">เก็บเฉพาะในหน่วยความจำชั่วคราว ไม่บันทึกในเบราว์เซอร์ และไม่ส่งข้อมูลไปที่ใด</li>
+          <li id="safety-2">เมื่อพิมพ์หรือบันทึก PDF ผู้อื่นอาจเห็นเอกสารได้ กรุณาตรวจสอบก่อนพิมพ์</li>
+          <li id="safety-3">ไม่ใช้แทนคำแนะนำแพทย์ ไม่มีระบบแจ้งเตือนหรือเฝ้าระวังฉุกเฉิน</li>
+          <li id="safety-4">หากมีเหตุฉุกเฉิน กรุณาติดต่อ 1669 หรือบริการฉุกเฉินท้องถิ่นทันที</li>
+        </ul>
+
+        <div class="utility-row">
+          <button type="button" class="btn btn-danger" id="btn-clear-demo">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+            <span id="lbl-clear-demo">ล้างข้อมูลตัวอย่าง</span>
+          </button>
+          <button type="button" class="btn" id="btn-show-onboarding">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span id="lbl-show-onboarding">ดูวิธีใช้ 3 ขั้นตอน</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- APPOINTMENTS VIEW -->
+    <section id="view-appointments" class="view" aria-labelledby="appt-title">
+      <div class="view-header">
+        <div class="back-row">
+          <button type="button" class="btn" data-go-home>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="lbl-back">กลับหน้าหลัก</span>
+          </button>
+        </div>
+        <div>
+          <h1 id="appt-title">นัดหมายและของที่ต้องนำมา</h1>
+          <p class="view-subtitle" id="appt-subtitle">ข้อความที่คุณพิมพ์จะถูกเก็บตามเดิม ไม่ถูกแปลอัตโนมัติ</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-new-appt">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="lbl-new-appt">เพิ่มนัดหมาย</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Appointment Form -->
+      <form id="appt-form" class="form-card" novalidate hidden>
+        <h2 id="appt-form-heading">เพิ่มนัดหมายใหม่</h2>
+        <div class="info-strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span class="lbl-no-pii">อย่ากรอกเลขบัตรประชาชน ชื่อ-นามสกุลจริง หรือข้อมูลผู้ป่วยจริง</span>
+        </div>
+
+        <input type="hidden" id="appt-edit-id" value="">
+
+        <div class="field">
+          <label for="appt-clinic" id="lbl-appt-clinic">ชื่อนัดหมาย / คลินิก *</label>
+          <input type="text" id="appt-clinic" required maxlength="120" autocomplete="off">
+          <div class="field-error" id="err-appt-clinic" role="alert" hidden></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="appt-date" id="lbl-appt-date">วันที่ (ปปปป-ดด-วว) *</label>
+            <input type="date" id="appt-date" required autocomplete="off">
+            <div class="field-error" id="err-appt-date" role="alert" hidden></div>
+          </div>
+          <div class="field">
+            <label for="appt-time" id="lbl-appt-time">เวลา (ไม่บังคับ)</label>
+            <input type="time" id="appt-time" autocomplete="off">
+            <div class="field-error" id="err-appt-time" role="alert" hidden></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="appt-place" id="lbl-appt-place">สถานที่ / ห้องตรวจ (ไม่บังคับ)</label>
+          <input type="text" id="appt-place" maxlength="160" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="appt-bring" id="lbl-appt-bring">ของที่ต้องนำมา (คั่นด้วยบรรทัดใหม่ หรือเครื่องหมายจุลภาค)</label>
+          <textarea id="appt-bring" maxlength="400"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-save-appt">บันทึกนัดหมาย</button>
+          <button type="button" class="btn" id="btn-cancel-appt">ยกเลิก</button>
+        </div>
+      </form>
+
+      <div id="appt-list" class="item-list" aria-live="polite"></div>
+    </section>
+
+    <!-- NOTES, QUESTIONS, OBSERVATIONS & MEDS VIEW -->
+    <section id="view-notes" class="view" aria-labelledby="notes-title">
+      <div class="view-header">
+        <div class="back-row">
+          <button type="button" class="btn" data-go-home>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="lbl-back">กลับหน้าหลัก</span>
+          </button>
+        </div>
+        <div>
+          <h1 id="notes-title">คำถาม โน้ต และรายการยา</h1>
+          <p class="view-subtitle" id="notes-subtitle">ข้อความที่จดจะไม่ถูกแปลอัตโนมัติ ไม่มีการวินิจฉัยหรือคำแนะนำยา</p>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Notes categories">
+        <button type="button" class="btn tab-btn" role="tab" id="tab-questions" data-tab="questions" aria-selected="true" aria-controls="notes-panel">
+          <span id="lbl-tab-questions">คำถามและโน้ต</span>
+        </button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-observations" data-tab="observations" aria-selected="false" aria-controls="notes-panel">
+          <span id="lbl-tab-observations">อาการที่สังเกตเอง</span>
+        </button>
+        <button type="button" class="btn tab-btn" role="tab" id="tab-meds" data-tab="meds" aria-selected="false" aria-controls="notes-panel">
+          <span id="lbl-tab-meds">รายการยา (ไม่บังคับ)</span>
+        </button>
+      </div>
+
+      <div id="notes-panel" role="tabpanel" aria-labelledby="tab-questions">
+        <div class="info-strip" id="med-disclaimer" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <circle cx="12" cy="12" r="10"></circle>
+          </svg>
+          <span id="lbl-med-disclaimer">กรอกรายการยาตามที่เขียนบนซองเท่านั้น (ไม่บังคับ) · แอปนี้ไม่คำนวณขนาดยา ไม่ตรวจปฏิกิริยา และไม่เปลี่ยนยา</span>
+        </div>
+
+        <div class="mb-2">
+          <button type="button" class="btn btn-primary btn-block" id="btn-new-note">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="lbl-new-note">เพิ่มคำถาม / โน้ต</span>
+          </button>
+        </div>
+
+        <form id="note-form" class="form-card" novalidate hidden>
+          <h2 id="note-form-heading">เพิ่มรายการ</h2>
+          <input type="hidden" id="note-edit-id" value="">
+
+          <div class="field">
+            <label for="note-text" id="lbl-note-text">ข้อความ *</label>
+            <textarea id="note-text" required maxlength="300" autocomplete="off"></textarea>
+            <div class="field-error" id="err-note-text" role="alert" hidden></div>
+          </div>
+
+          <div class="field" id="note-extra-field" hidden>
+            <label for="note-extra" id="lbl-note-extra">รายละเอียดตามซอง (ไม่บังคับ)</label>
+            <input type="text" id="note-extra" maxlength="200" autocomplete="off">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-save-note">บันทึก</button>
+            <button type="button" class="btn" id="btn-cancel-note">ยกเลิก</button>
+          </div>
+        </form>
+
+        <div id="notes-list" class="item-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SUMMARY & PRINT / PDF VIEW -->
+    <section id="view-summary" class="view" aria-labelledby="summary-title">
+      <div class="view-header no-print">
+        <div class="back-row">
+          <button type="button" class="btn" data-go-home>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="lbl-back">กลับหน้าหลัก</span>
+          </button>
+        </div>
+        <div>
+          <h1 id="summary-title">สรุปและพิมพ์ / บันทึก PDF</h1>
+          <p class="view-subtitle" id="summary-subtitle">เลือกเฉพาะรายการที่ต้องการใส่ในใบสรุป 1 หน้า</p>
+        </div>
+      </div>
+
+      <div class="no-print">
+        <div class="notice-banner" role="note" style="margin-top:0; margin-bottom:16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <div>
+            <strong id="print-privacy-title">ความเป็นส่วนตัวในการพิมพ์</strong>
+            <span id="print-privacy-body">ไม่ใส่ข้อมูลส่วนตัวโดยอัตโนมัติ กระดาษหรือไฟล์ PDF อาจถูกผู้อื่นเห็นได้ กรุณาตรวจสอบก่อนกดพิมพ์</span>
+          </div>
+        </div>
+
+        <div class="select-group">
+          <h2 id="lbl-select-heading">เลือกรายการที่จะรวมในสรุป</h2>
+          <div class="utility-row" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="btn btn-chip" id="btn-select-all">เลือกทั้งหมด</button>
+            <button type="button" class="btn btn-chip" id="btn-select-none">ไม่เลือกเลย</button>
+          </div>
+          <div id="selection-container"></div>
+        </div>
+
+        <div class="form-card" style="border-color: var(--border); box-shadow:none;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="handover-label" id="lbl-handover-label">ป้ายกำกับสั้นๆ (ไม่บังคับ — อย่าใส่ชื่อจริงหรือเลขบัตร)</label>
+            <input type="text" id="handover-label" maxlength="60" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <button type="button" class="btn btn-primary btn-block" id="btn-print-pdf">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span id="lbl-print-pdf">พิมพ์ / บันทึก PDF (1 หน้า)</span>
+          </button>
+          <p class="field-error" id="print-empty-warning" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <!-- One-page Printable Preview -->
+      <div class="print-preview-wrap">
+        <h2 class="no-print" id="lbl-preview-heading" style="font-size:1.05rem; margin:0 0 8px;">ตัวอย่างใบสรุปก่อนพิมพ์</h2>
+        <article id="print-sheet" class="print-sheet" aria-label="Printable handover summary"></article>
+      </div>
+    </section>
+
+    <footer class="site-footer no-print">
+      <div id="footer-review">Care Passport v0.2.1 · FREE BETA ออฟไลน์ (สาธารณะ ฟรี · ข้อมูลตัวอย่างเท่านั้น) · คำแปล 4 ภาษาอยู่ระหว่างรอเจ้าของภาษาตรวจสอบ (verified native language review pending)</div>
+      <div id="footer-emergency">ไม่ใช่เครื่องมือแพทย์ และไม่มีระบบแจ้งเตือนฉุกเฉิน · หากฉุกเฉิน ติดต่อ 1669 หรือบริการฉุกเฉินท้องถิ่น</div>
+    </footer>
+  </main>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <h2 id="confirm-title">ยืนยัน</h2>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="confirm-cancel">ยกเลิก</button>
+      <button type="button" class="btn btn-danger-solid" id="confirm-ok">ยืนยันลบ</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================================================================
+         4-Language Dictionary (TH default, EN, ZH-CN, HI)
+         Note: Verified native language review pending for all UI strings.
+         User-entered text is NEVER translated automatically.
+         ================================================================ */
+      var I18N = {
+        th: {
+          skipLink: "ข้ามไปเนื้อหาหลัก",
+          demoBadge: "v0.2.1 FREE BETA",
+          lblTextSize: "ตัวอักษรใหญ่",
+          lblContrast: "คอนทราสต์สูง",
+          bannerTitle: "ข้อมูลตัวอย่าง (Demo) เท่านั้น — ไม่บันทึก ไม่แชร์",
+          bannerBody: "ข้อมูลเก็บในหน่วยความจำชั่วคราว เมื่อปิดหรือรีเฟรชหน้าจะหายไป กรุณาอย่ากรอกข้อมูลผู้ป่วยจริงหรือเลขบัตรประชาชน",
+          homeTitle: "เตรียมพร้อมก่อนพบแพทย์",
+          homeSubtitle: "เลือกดู 3 เมนูใหญ่ด้านล่าง ใช้งานง่ายสำหรับผู้สูงอายุและผู้ดูแล",
+          card1Title: "1. นัดหมายและของที่ต้องนำมา",
+          card1Desc: "ดูวัน เวลา สถานที่ และติ๊กของที่ต้องเตรียม",
+          card1Cta: "เปิดนัดหมาย",
+          card1Count: "{n} นัดหมาย",
+          card2Title: "2. คำถาม โน้ต และรายการยา",
+          card2Desc: "จดคำถามถึงแพทย์ อาการที่สังเกต และยาที่จดเองตามซอง",
+          card2Cta: "เปิดสมุดโน้ต",
+          card2Count: "{q} โน้ต · {m} รายการยา",
+          card3Title: "3. สรุปและพิมพ์ / PDF",
+          card3Desc: "เลือกเฉพาะรายการที่ต้องการ เพื่อพิมพ์ 1 หน้าส่งต่อ",
+          card3Cta: "ดูตัวอย่างสรุป",
+          card3Count: "เลือกไว้ {n} รายการ",
+          safetyHeading: "ความเป็นส่วนตัวและข้อจำกัด",
+          safety1: "เก็บเฉพาะในหน่วยความจำชั่วคราว ไม่บันทึกในเบราว์เซอร์ และไม่ส่งข้อมูลไปที่ใด",
+          safety2: "เมื่อพิมพ์หรือบันทึก PDF ผู้อื่นอาจเห็นเอกสารได้ กรุณาตรวจสอบก่อนพิมพ์",
+          safety3: "ไม่ใช้แทนคำแนะนำแพทย์ ไม่มีระบบแจ้งเตือนหรือเฝ้าระวังฉุกเฉิน",
+          safety4: "หากมีเหตุฉุกเฉิน กรุณาติดต่อ 1669 หรือบริการฉุกเฉินท้องถิ่นทันที",
+          lblClearDemo: "ล้างข้อมูลตัวอย่าง",
+          lblShowOnboarding: "ดูวิธีใช้ 3 ขั้นตอน",
+          lblBack: "กลับหน้าหลัก",
+          lblNoPii: "อย่ากรอกเลขบัตรประชาชน ชื่อ-นามสกุลจริง หรือข้อมูลผู้ป่วยจริง",
+          apptTitle: "นัดหมายและของที่ต้องนำมา",
+          apptSubtitle: "ข้อความที่คุณพิมพ์จะถูกเก็บตามเดิม ไม่ถูกแปลอัตโนมัติ",
+          lblNewAppt: "เพิ่มนัดหมาย",
+          apptFormNew: "เพิ่มนัดหมายใหม่",
+          apptFormEdit: "แก้ไขนัดหมาย",
+          lblApptClinic: "ชื่อนัดหมาย / คลินิก *",
+          lblApptDate: "วันที่ (ปปปป-ดด-วว) *",
+          lblApptTime: "เวลา (ไม่บังคับ)",
+          lblApptPlace: "สถานที่ / ห้องตรวจ (ไม่บังคับ)",
+          lblApptBring: "ของที่ต้องนำมา (คั่นด้วยบรรทัดใหม่ หรือเครื่องหมายจุลภาค)",
+          btnSaveAppt: "บันทึกนัดหมาย",
+          btnCancel: "ยกเลิก",
+          btnEdit: "แก้ไข",
+          btnDelete: "ลบ",
+          bringHeading: "ของที่ต้องนำมา:",
+          emptyAppts: "ยังไม่มีรายการนัดหมาย",
+          errClinicReq: "กรุณากรอกชื่อนัดหมายหรือคลินิก",
+          errDateReq: "กรุณาระบุวันที่นัดหมายให้ถูกต้อง",
+          errDateInvalid: "วันที่ไม่ถูกต้อง กรุณาตรวจสอบวัน เดือน และปี",
+          errTimeInvalid: "เวลาไม่ถูกต้อง (ใช้รูปแบบ เช่น 09:30)",
+          notesTitle: "คำถาม โน้ต และรายการยา",
+          notesSubtitle: "ข้อความที่จดจะไม่ถูกแปลอัตโนมัติ ไม่มีการวินิจฉัยหรือคำแนะนำยา",
+          tabQuestions: "คำถามและโน้ต",
+          tabObservations: "อาการที่สังเกตเอง",
+          tabMeds: "รายการยา (ไม่บังคับ)",
+          medDisclaimer: "กรอกรายการยาตามที่เขียนบนซองเท่านั้น (ไม่บังคับ) · แอปนี้ไม่คำนวณขนาดยา ไม่ตรวจปฏิกิริยา และไม่เปลี่ยนยา",
+          btnNewQuestion: "เพิ่มคำถาม / โน้ต",
+          btnNewObservation: "เพิ่มอาการที่สังเกต",
+          btnNewMed: "เพิ่มรายการยาที่จดเอง",
+          noteFormNew: "เพิ่มรายการใหม่",
+          noteFormEdit: "แก้ไขรายการ",
+          lblNoteTextQuestion: "คำถามหรือโน้ตถึงแพทย์ *",
+          lblNoteTextObs: "อาการที่สังเกตเอง *",
+          lblNoteTextMed: "ชื่อยาตามที่เขียนบนซอง *",
+          lblNoteExtraMed: "ข้อความบนซอง / หมายเหตุ (ไม่บังคับ)",
+          btnSave: "บันทึก",
+          errNoteReq: "กรุณากรอกข้อความก่อนบันทึก",
+          emptyNotes: "ยังไม่มีรายการในหมวดนี้",
+          summaryTitle: "สรุปและพิมพ์ / บันทึก PDF",
+          summarySubtitle: "เลือกเฉพาะรายการที่ต้องการใส่ในใบสรุป 1 หน้า",
+          printPrivacyTitle: "ความเป็นส่วนตัวในการพิมพ์",
+          printPrivacyBody: "ไม่ใส่ข้อมูลส่วนตัวโดยอัตโนมัติ กระดาษหรือไฟล์ PDF อาจถูกผู้อื่นเห็นได้ กรุณาตรวจสอบก่อนกดพิมพ์",
+          lblSelectHeading: "เลือกรายการที่จะรวมในสรุป",
+          btnSelectAll: "เลือกทั้งหมด",
+          btnSelectNone: "ไม่เลือกเลย",
+          lblHandoverLabel: "ป้ายกำกับสั้นๆ (ไม่บังคับ — อย่าใส่ชื่อจริงหรือเลขบัตร)",
+          lblPrintPdf: "พิมพ์ / บันทึก PDF (1 หน้า)",
+          printEmptyWarn: "กรุณาเลือกอย่างน้อย 1 รายการก่อนพิมพ์หรือบันทึก PDF",
+          lblPreviewHeading: "ตัวอย่างใบสรุปก่อนพิมพ์",
+          sheetTitle: "Care Passport — ใบสรุปเตรียมพบแพทย์",
+          sheetBadge: "DEMO / ข้อมูลตัวอย่างเท่านั้น",
+          sheetDate: "วันที่สร้างใบสรุป:",
+          sheetLabelPrefix: "ป้ายกำกับ:",
+          sheetAppts: "นัดหมายและของที่ต้องนำมา",
+          sheetQuestions: "คำถามและโน้ตถึงแพทย์",
+          sheetObs: "อาการที่สังเกตเอง",
+          sheetMeds: "รายการยาที่จดเอง (ตามซอง — ไม่ใช่คำสั่งแพทย์)",
+          sheetNotesBox: "บันทึกเพิ่มเติมระหว่างพบแพทย์ / ส่งต่อผู้ดูแล",
+          sheetEmptySelected: "ยังไม่ได้เลือกรายการใดๆ",
+          sheetFooter: "สร้างจาก Care Passport v0.2.1 FREE BETA (ไม่บันทึก/ไม่แชร์) · ไม่ใช่เอกสารทางการแพทย์ · หากฉุกเฉินติดต่อ 1669 หรือบริการฉุกเฉินท้องถิ่น",
+          confirmTitleDelete: "ยืนยันการลบ",
+          confirmDeleteAppt: "ต้องการลบนัดหมายนี้ใช่หรือไม่?",
+          confirmDeleteNote: "ต้องการลบรายการนี้ใช่หรือไม่?",
+          confirmDeleteOk: "ยืนยันลบ",
+          confirmTitleClear: "ล้างข้อมูลตัวอย่างทั้งหมด",
+          confirmClearBody: "ข้อมูลในหน่วยความจำชั่วคราวทั้งหมดจะถูกล้างออก ต้องการดำเนินการต่อหรือไม่?",
+          confirmClearOk: "ล้างข้อมูล",
+          statusSaved: "บันทึกแล้ว (ชั่วคราวในหน้านี้เท่านั้น)",
+          statusDeleted: "ลบรายการแล้ว",
+          statusCleared: "ล้างข้อมูลทั้งหมดแล้ว",
+          statusLangChanged: "เปลี่ยนภาษาหน้าจอแล้ว (ข้อความที่คุณพิมพ์ไม่ถูกแปล)",
+          onboardingStepLabel: "ขั้นที่ {n} จาก 3",
+          onboardingNext: "ถัดไป",
+          onboardingDone: "เริ่มใช้งาน",
+          onboardingSkip: "ข้ามคำแนะนำ",
+          onboarding: [
+            {
+              title: "ขั้นที่ 1: เตรียมนัดหมายและของที่ต้องนำมา",
+              desc: "จดวัน เวลา สถานที่ และติ๊กของจำเป็นก่อนออกจากบ้าน"
+            },
+            {
+              title: "ขั้นที่ 2: จดคำถามและยาตามซอง",
+              desc: "จดคำถามถึงแพทย์ อาการที่สังเกต และรายการยาแบบไม่บังคับ โดยไม่มีคำแนะนำทางการแพทย์"
+            },
+            {
+              title: "ขั้นที่ 3: เลือกเฉพาะที่จำเป็นแล้วพิมพ์",
+              desc: "ข้อมูลเก็บในหน้านี้ชั่วคราวเท่านั้น เลือกพิมพ์ 1 หน้าเพื่อส่งต่อผู้ดูแลได้เมื่อพร้อม"
+            }
+          ],
+          footerReview: "Care Passport v0.2.1 · FREE BETA ออฟไลน์ (สาธารณะ ฟรี · ข้อมูลตัวอย่างเท่านั้น) · คำแปล 4 ภาษาอยู่ระหว่างรอเจ้าของภาษาตรวจสอบ (verified native language review pending)",
+          footerEmergency: "ไม่ใช่เครื่องมือแพทย์ และไม่มีระบบแจ้งเตือนฉุกเฉิน · หากฉุกเฉิน ติดต่อ 1669 หรือบริการฉุกเฉินท้องถิ่น"
+        },
+        en: {
+          skipLink: "Skip to main content",
+          demoBadge: "v0.2.1 FREE BETA",
+          lblTextSize: "Large text",
+          lblContrast: "High contrast",
+          bannerTitle: "Synthetic demo data only — not saved, not shared",
+          bannerBody: "Data lives in temporary memory and disappears on refresh or close. Never enter real patient info or ID numbers.",
+          homeTitle: "Get ready for your visit",
+          homeSubtitle: "Choose one of the 3 simple cards below. Built for older adults and caregivers.",
+          card1Title: "1. Appointments & Things to Bring",
+          card1Desc: "Check date, time, place, and tick items to pack.",
+          card1Cta: "Open appointments",
+          card1Count: "{n} appointment(s)",
+          card2Title: "2. Questions, Notes & Meds",
+          card2Desc: "Write visit questions, observations, and optional meds as written.",
+          card2Cta: "Open notes",
+          card2Count: "{q} note(s) · {m} med(s)",
+          card3Title: "3. Summary & Print / PDF",
+          card3Desc: "Pick only what you want on a 1-page handover sheet.",
+          card3Cta: "Preview summary",
+          card3Count: "{n} selected",
+          safetyHeading: "Privacy & Limits",
+          safety1: "Memory-only session: nothing is saved in your browser or sent anywhere.",
+          safety2: "Printed or PDF copies can be seen by others. Review before printing.",
+          safety3: "No clinical advice, no emergency monitoring, and no alerts.",
+          safety4: "In an emergency, contact local emergency services immediately (e.g., 1669 in Thailand).",
+          lblClearDemo: "Clear demo",
+          lblShowOnboarding: "View 3-step guide",
+          lblBack: "Back to Home",
+          lblNoPii: "Do not enter ID numbers, real full names, or real patient information.",
+          apptTitle: "Appointments & Things to Bring",
+          apptSubtitle: "Text you type is kept verbatim and never machine-translated.",
+          lblNewAppt: "Add appointment",
+          apptFormNew: "New appointment",
+          apptFormEdit: "Edit appointment",
+          lblApptClinic: "Visit / clinic name *",
+          lblApptDate: "Date (YYYY-MM-DD) *",
+          lblApptTime: "Time (optional)",
+          lblApptPlace: "Place / room (optional)",
+          lblApptBring: "Things to bring (one per line or comma-separated)",
+          btnSaveAppt: "Save appointment",
+          btnCancel: "Cancel",
+          btnEdit: "Edit",
+          btnDelete: "Delete",
+          bringHeading: "Things to bring:",
+          emptyAppts: "No appointments yet.",
+          errClinicReq: "Please enter a visit or clinic name.",
+          errDateReq: "Please enter a valid appointment date.",
+          errDateInvalid: "Invalid calendar date. Check day, month, and year.",
+          errTimeInvalid: "Invalid time format (use e.g. 09:30).",
+          notesTitle: "Questions, Notes & Meds",
+          notesSubtitle: "Typed text is kept as written. No diagnosis or medication advice.",
+          tabQuestions: "Questions & Notes",
+          tabObservations: "Self-Observations",
+          tabMeds: "Medications (Optional)",
+          medDisclaimer: "Optional: enter medication text exactly as written on the label. No dose calculations, interaction alerts, or recommendations.",
+          btnNewQuestion: "Add question / note",
+          btnNewObservation: "Add observation",
+          btnNewMed: "Add medication as written",
+          noteFormNew: "Add entry",
+          noteFormEdit: "Edit entry",
+          lblNoteTextQuestion: "Question or note for the visit *",
+          lblNoteTextObs: "Self-reported observation *",
+          lblNoteTextMed: "Medication name as written *",
+          lblNoteExtraMed: "Label note (optional)",
+          btnSave: "Save",
+          errNoteReq: "Please enter text before saving.",
+          emptyNotes: "No entries in this section yet.",
+          summaryTitle: "Summary & Print / Save PDF",
+          summarySubtitle: "Choose only the items to include on your 1-page sheet.",
+          printPrivacyTitle: "Print Privacy",
+          printPrivacyBody: "No personal identifiers are added automatically. Printed sheets or PDFs can be seen by others — check before printing.",
+          lblSelectHeading: "Select items to include",
+          btnSelectAll: "Select all",
+          btnSelectNone: "Select none",
+          lblHandoverLabel: "Short non-PII label (optional — no real names or IDs)",
+          lblPrintPdf: "Print / Save PDF (1 page)",
+          printEmptyWarn: "Select at least 1 item before printing or saving PDF.",
+          lblPreviewHeading: "Print Preview",
+          sheetTitle: "Care Passport — Visit Preparation Summary",
+          sheetBadge: "DEMO / SYNTHETIC DATA ONLY",
+          sheetDate: "Summary date:",
+          sheetLabelPrefix: "Label:",
+          sheetAppts: "Appointments & Things to Bring",
+          sheetQuestions: "Questions & Notes for Next Visit",
+          sheetObs: "Self-Reported Observations",
+          sheetMeds: "User-Entered Medications (As written — not clinical orders)",
+          sheetNotesBox: "Notes During Visit / Caregiver Handover",
+          sheetEmptySelected: "No items selected yet.",
+          sheetFooter: "Created with Care Passport v0.2.1 FREE BETA (not saved / no sharing) · Not a medical record · In an emergency, contact local emergency services.",
+          confirmTitleDelete: "Confirm Delete",
+          confirmDeleteAppt: "Delete this appointment?",
+          confirmDeleteNote: "Delete this entry?",
+          confirmDeleteOk: "Delete",
+          confirmTitleClear: "Clear All Demo Data",
+          confirmClearBody: "All temporary session data will be cleared. Continue?",
+          confirmClearOk: "Clear demo",
+          statusSaved: "Saved (temporary memory only).",
+          statusDeleted: "Entry deleted.",
+          statusCleared: "All demo data cleared.",
+          statusLangChanged: "Language updated (your typed text is preserved).",
+          onboardingStepLabel: "Step {n} of 3",
+          onboardingNext: "Next",
+          onboardingDone: "Start using",
+          onboardingSkip: "Skip guide",
+          onboarding: [
+            {
+              title: "Step 1: Prepare your visit",
+              desc: "Keep dates, times, places, and a simple checklist of what to bring."
+            },
+            {
+              title: "Step 2: Note questions & optional meds",
+              desc: "Jot down questions, self-observations, and medications as written — no clinical advice."
+            },
+            {
+              title: "Step 3: Pick & print 1 page",
+              desc: "Memory-only and private. Select items to print or save as PDF for handover."
+            }
+          ],
+          footerReview: "Care Passport v0.2.1 · Public FREE BETA offline release (synthetic demo only) · Verified native language review pending.",
+          footerEmergency: "Not a substitute for medical care; no emergency alerts. In emergency contact local emergency services."
+        },
+        "zh-CN": {
+          skipLink: "跳至主要内容",
+          demoBadge: "v0.2.1 FREE BETA",
+          lblTextSize: "大号字体",
+          lblContrast: "高对比度",
+          bannerTitle: "仅限演示数据 — 不保存、不分享",
+          bannerBody: "数据仅保存在临时内存中，刷新或关闭页面即清除。请勿输入真实患者信息或身份证号。",
+          homeTitle: "就诊前轻松准备",
+          homeSubtitle: "请选择下方 3 张大卡片，适合长者与照护者使用。",
+          card1Title: "1. 预约与随身物品",
+          card1Desc: "查看日期、时间、地点，并勾选需携带物品。",
+          card1Cta: "打开预约",
+          card1Count: "{n} 条预约",
+          card2Title: "2. 问题、笔记与用药",
+          card2Desc: "记录向医生提问、自我观察及按药袋抄写的药物。",
+          card2Cta: "打开笔记",
+          card2Count: "{q} 条笔记 · {m} 项药物",
+          card3Title: "3. 摘要预览与打印 / PDF",
+          card3Desc: "仅勾选所需内容，打印 1 页交接单。",
+          card3Cta: "预览摘要",
+          card3Count: "已选 {n} 项",
+          safetyHeading: "隐私与使用限制",
+          safety1: "仅限临时内存：不保存在浏览器，也不发送至外部。",
+          safety2: "打印或 PDF 文件可能被他人看到，请先检查再打印。",
+          safety3: "不提供医疗建议，无紧急监测或警报功能。",
+          safety4: "如遇紧急情况，请立即联系当地急救服务（如泰国 1669）。",
+          lblClearDemo: "清除演示数据",
+          lblShowOnboarding: "查看 3 步指引",
+          lblBack: "返回首页",
+          lblNoPii: "请勿输入身份证号、真实姓名或真实病历信息。",
+          apptTitle: "预约与随身物品",
+          apptSubtitle: "您输入的文字将原样保留，不会自动翻译。",
+          lblNewAppt: "添加预约",
+          apptFormNew: "新增预约",
+          apptFormEdit: "编辑预约",
+          lblApptClinic: "预约名称 / 诊所 *",
+          lblApptDate: "日期 (YYYY-MM-DD) *",
+          lblApptTime: "时间（选填）",
+          lblApptPlace: "地点 / 诊室（选填）",
+          lblApptBring: "随身物品（每行一项或用逗号分隔）",
+          btnSaveAppt: "保存预约",
+          btnCancel: "取消",
+          btnEdit: "编辑",
+          btnDelete: "删除",
+          bringHeading: "需携带物品：",
+          emptyAppts: "暂无预约记录。",
+          errClinicReq: "请填写预约名称或诊所。",
+          errDateReq: "请填写有效的预约日期。",
+          errDateInvalid: "日期无效，请检查年、月、日。",
+          errTimeInvalid: "时间格式无效（例如 09:30）。",
+          notesTitle: "问题、笔记与用药",
+          notesSubtitle: "文字原样保留，不提供诊断或用药建议。",
+          tabQuestions: "问题与笔记",
+          tabObservations: "自我观察",
+          tabMeds: "药物清单（选填）",
+          medDisclaimer: "选填：仅按药袋原文记录。不计算剂量、不提醒相互作用、不作医疗推荐。",
+          btnNewQuestion: "添加问题 / 笔记",
+          btnNewObservation: "添加自我观察",
+          btnNewMed: "添加药物记录",
+          noteFormNew: "新增记录",
+          noteFormEdit: "编辑记录",
+          lblNoteTextQuestion: "向医生提问或笔记 *",
+          lblNoteTextObs: "自我观察内容 *",
+          lblNoteTextMed: "药袋上的药物名称 *",
+          lblNoteExtraMed: "标签备注（选填）",
+          btnSave: "保存",
+          errNoteReq: "保存前请输入内容。",
+          emptyNotes: "此分类暂无记录。",
+          summaryTitle: "摘要预览与打印 / PDF",
+          summarySubtitle: "仅勾选需要放入 1 页摘要的项目。",
+          printPrivacyTitle: "打印隐私提示",
+          printPrivacyBody: "不会自动包含个人身份信息。纸质或 PDF 文件可能被他人看到，请先确认。",
+          lblSelectHeading: "选择要包含的项目",
+          btnSelectAll: "全选",
+          btnSelectNone: "全不选",
+          lblHandoverLabel: "简短标签（选填 — 勿填真实姓名或证件号）",
+          lblPrintPdf: "打印 / 保存 PDF（1 页）",
+          printEmptyWarn: "请至少选择 1 项后再打印或保存 PDF。",
+          lblPreviewHeading: "打印预览",
+          sheetTitle: "Care Passport — 就诊准备摘要",
+          sheetBadge: "DEMO / 仅限演示数据",
+          sheetDate: "摘要日期：",
+          sheetLabelPrefix: "标签：",
+          sheetAppts: "预约与随身物品",
+          sheetQuestions: "就诊问题与笔记",
+          sheetObs: "自我观察记录",
+          sheetMeds: "自填药物清单（非医嘱）",
+          sheetNotesBox: "就诊手写记录 / 照护交接栏",
+          sheetEmptySelected: "尚未选择任何项目。",
+          sheetFooter: "由 Care Passport v0.2.1 FREE BETA 生成（不保存/不分享）· 非医疗记录 · 紧急情况请联系当地急救服务。",
+          confirmTitleDelete: "确认删除",
+          confirmDeleteAppt: "确定要删除这条预约吗？",
+          confirmDeleteNote: "确定要删除这条记录吗？",
+          confirmDeleteOk: "确认删除",
+          confirmTitleClear: "清除所有演示数据",
+          confirmClearBody: "所有临时数据将被清空，是否继续？",
+          confirmClearOk: "清除数据",
+          statusSaved: "已保存（仅限当前页面内存）。",
+          statusDeleted: "已删除该记录。",
+          statusCleared: "已清除全部演示数据。",
+          statusLangChanged: "已切换界面语言（您输入的文字保持原样）。",
+          onboardingStepLabel: "第 {n} 步，共 3 步",
+          onboardingNext: "下一步",
+          onboardingDone: "开始使用",
+          onboardingSkip: "跳过指引",
+          onboarding: [
+            {
+              title: "第 1 步：准备预约与物品",
+              desc: "记录日期、时间、地点与出门前需携带的物品清单。"
+            },
+            {
+              title: "第 2 步：记录问题与用药",
+              desc: "记下就诊问题、自我观察与按药袋抄写的药物，不提供医疗建议。"
+            },
+            {
+              title: "第 3 步：勾选并打印 1 页",
+              desc: "仅在内存中使用。按需勾选并打印或保存为 PDF 方便交接。"
+            }
+          ],
+          footerReview: "Care Passport v0.2.1 · 公开 FREE BETA 离线版本（仅限虚构演示数据）· 多语言翻译待母语人士审核 (verified native language review pending)。",
+          footerEmergency: "不能替代医疗照护，无紧急警报。如遇紧急情况请联系当地急救服务。"
+        },
+        hi: {
+          skipLink: "मुख्य सामग्री पर जाएं",
+          demoBadge: "v0.2.1 FREE BETA",
+          lblTextSize: "बड़ा टेक्स्ट",
+          lblContrast: "उच्च कंट्रास्ट",
+          bannerTitle: "केवल डेमो डेटा — सहेजा या साझा नहीं किया जाता",
+          bannerBody: "डेटा केवल अस्थायी मेमोरी में रहता है। पेज रीफ़्रेश या बंद करने पर हट जाता है। कृपया असली मरीज़ की जानकारी या आईडी न लिखें।",
+          homeTitle: "डॉक्टर से मिलने की तैयारी",
+          homeSubtitle: "नीचे दिए गए 3 बड़े कार्ड में से चुनें। वरिष्ठ नागरिकों और देखभालकर्ताओं के लिए सरल।",
+          card1Title: "1. अपॉइंटमेंट और साथ लाने की चीजें",
+          card1Desc: "तारीख, समय, जगह देखें और सामान की सूची टिक करें।",
+          card1Cta: "अपॉइंटमेंट खोलें",
+          card1Count: "{n} अपॉइंटमेंट",
+          card2Title: "2. प्रश्न, नोट्स और दवाइयां",
+          card2Desc: "डॉक्टर के लिए प्रश्न, अपने अवलोकन और पैकेट जैसी दवा सूची लिखें।",
+          card2Cta: "नोट्स खोलें",
+          card2Count: "{q} नोट्स · {m} दवाइयां",
+          card3Title: "3. सारांश और प्रिंट / PDF",
+          card3Desc: "1 पेज के हैंडओवर के लिए केवल चुनी हुई जानकारी प्रिंट करें।",
+          card3Cta: "सारांश देखें",
+          card3Count: "{n} चयनित",
+          safetyHeading: "गोपनीयता और सीमाएं",
+          safety1: "केवल मेमोरी में: ब्राउज़र में कुछ भी सहेजा या बाहर भेजा नहीं जाता।",
+          safety2: "प्रिंट या PDF अन्य लोग देख सकते हैं। प्रिंट से पहले जांच लें।",
+          safety3: "कोई चिकित्सकीय सलाह नहीं, कोई आपातकालीन निगरानी या अलर्ट नहीं।",
+          safety4: "आपातकाल में तुरंत स्थानीय आपातकालीन सेवाओं से संपर्क करें (जैसे थाईलैंड में 1669)।",
+          lblClearDemo: "डेमो साफ करें",
+          lblShowOnboarding: "3-चरणीय गाइड देखें",
+          lblBack: "मुख्य पृष्ठ पर वापस",
+          lblNoPii: "आईडी नंबर, असली पूरा नाम या असली मरीज़ का डेटा दर्ज न करें।",
+          apptTitle: "अपॉइंटमेंट और साथ लाने की चीजें",
+          apptSubtitle: "आपका लिखा टेक्स्ट जैसा है वैसा ही रहता है, अपने आप अनुवाद नहीं होता।",
+          lblNewAppt: "अपॉइंटमेंट जोड़ें",
+          apptFormNew: "नया अपॉइंटमेंट",
+          apptFormEdit: "अपॉइंटमेंट संपादित करें",
+          lblApptClinic: "अपॉइंटमेंट / क्लिनिक का नाम *",
+          lblApptDate: "तारीख (YYYY-MM-DD) *",
+          lblApptTime: "समय (वैकल्पिक)",
+          lblApptPlace: "जगह / कमरा (वैकल्पिक)",
+          lblApptBring: "साथ लाने की चीजें (हर पंक्ति या कॉमा से अलग)",
+          btnSaveAppt: "अपॉइंटमेंट सहेजें",
+          btnCancel: "रद्द करें",
+          btnEdit: "संपादित करें",
+          btnDelete: "हटाएं",
+          bringHeading: "साथ लाने की चीजें:",
+          emptyAppts: "अभी कोई अपॉइंटमेंट नहीं है।",
+          errClinicReq: "कृपया अपॉइंटमेंट या क्लिनिक का नाम दर्ज करें।",
+          errDateReq: "कृपया मान्य तारीख दर्ज करें।",
+          errDateInvalid: "अमान्य तारीख। दिन, महीना और वर्ष जांचें।",
+          errTimeInvalid: "अमान्य समय प्रारूप (जैसे 09:30)।",
+          notesTitle: "प्रश्न, नोट्स और दवाइयां",
+          notesSubtitle: "लिखा टेक्स्ट वैसा ही रहता है। कोई निदान या दवा सलाह नहीं।",
+          tabQuestions: "प्रश्न और नोट्स",
+          tabObservations: "स्वयं के अवलोकन",
+          tabMeds: "दवा सूची (वैकल्पिक)",
+          medDisclaimer: "वैकल्पिक: केवल लेबल पर लिखे अनुसार नाम दर्ज करें। कोई खुराक गणना, इंटरैक्शन चेतावनी या सलाह नहीं।",
+          btnNewQuestion: "प्रश्न / नोट जोड़ें",
+          btnNewObservation: "अवलोकन जोड़ें",
+          btnNewMed: "दवा का नाम जोड़ें",
+          noteFormNew: "नई प्रविष्टि",
+          noteFormEdit: "प्रविष्टि संपादित करें",
+          lblNoteTextQuestion: "डॉक्टर के लिए प्रश्न या नोट *",
+          lblNoteTextObs: "स्वयं देखा गया अवलोकन *",
+          lblNoteTextMed: "लेबल पर लिखा दवा का नाम *",
+          lblNoteExtraMed: "लेबल नोट (वैकल्पिक)",
+          btnSave: "सहेजें",
+          errNoteReq: "सहेजने से पहले टेक्स्ट लिखें।",
+          emptyNotes: "इस अनुभाग में अभी कोई प्रविष्टि नहीं है।",
+          summaryTitle: "सारांश और प्रिंट / PDF सहेजें",
+          summarySubtitle: "1 पेज के सारांश के लिए केवल आवश्यक आइटम चुनें।",
+          printPrivacyTitle: "प्रिंट गोपनीयता",
+          printPrivacyBody: "कोई व्यक्तिगत जानकारी अपने आप नहीं जोड़ी जाती। प्रिंट या PDF कोई अन्य देख सकता है।",
+          lblSelectHeading: "शामिल करने के लिए आइटम चुनें",
+          btnSelectAll: "सभी चुनें",
+          btnSelectNone: "कोई नहीं चुनें",
+          lblHandoverLabel: "छोटा लेबल (वैकल्पिक — असली नाम या आईडी न लिखें)",
+          lblPrintPdf: "प्रिंट / PDF सहेजें (1 पेज)",
+          printEmptyWarn: "प्रिंट या PDF से पहले कम से कम 1 आइटम चुनें।",
+          lblPreviewHeading: "प्रिंट पूर्वावलोकन",
+          sheetTitle: "Care Passport — विज़िट तैयारी सारांश",
+          sheetBadge: "DEMO / केवल डेमो डेटा",
+          sheetDate: "सारांश तारीख:",
+          sheetLabelPrefix: "लेबल:",
+          sheetAppts: "अपॉइंटमेंट और साथ लाने की चीजें",
+          sheetQuestions: "डॉक्टर के लिए प्रश्न और नोट्स",
+          sheetObs: "स्वयं के अवलोकन",
+          sheetMeds: "स्वयं लिखी दवाइयां (चिकित्सकीय आदेश नहीं)",
+          sheetNotesBox: "विज़िट के दौरान नोट्स / देखभालकर्ता हैंडओवर",
+          sheetEmptySelected: "अभी कोई आइटम चयनित नहीं है।",
+          sheetFooter: "Care Passport v0.2.1 FREE BETA द्वारा बनाया गया (सहेजा/साझा नहीं) · यह मेडिकल रिकॉर्ड नहीं है · आपातकाल में स्थानीय आपातकालीन सेवाओं से संपर्क करें।",
+          confirmTitleDelete: "हटाने की पुष्टि करें",
+          confirmDeleteAppt: "क्या इस अपॉइंटमेंट को हटाना चाहते हैं?",
+          confirmDeleteNote: "क्या इस प्रविष्टि को हटाना चाहते हैं?",
+          confirmDeleteOk: "हटाएं",
+          confirmTitleClear: "सभी डेमो डेटा साफ करें",
+          confirmClearBody: "सभी अस्थायी डेटा मिटा दिया जाएगा। क्या आगे बढ़ें?",
+          confirmClearOk: "साफ करें",
+          statusSaved: "सहेजा गया (केवल अस्थायी मेमोरी में)।",
+          statusDeleted: "प्रविष्टि हटाई गई।",
+          statusCleared: "सभी डेमो डेटा साफ किया गया।",
+          statusLangChanged: "भाषा बदल गई (आपका लिखा टेक्स्ट सुरक्षित है)।",
+          onboardingStepLabel: "चरण {n} / 3",
+          onboardingNext: "आगे",
+          onboardingDone: "शुरू करें",
+          onboardingSkip: "गाइड छोड़ें",
+          onboarding: [
+            {
+              title: "चरण 1: अपॉइंटमेंट और सामान की तैयारी",
+              desc: "तारीख, समय, जगह और साथ ले जाने की चीजों की सरल सूची रखें।"
+            },
+            {
+              title: "चरण 2: प्रश्न और वैकल्पिक दवा सूची",
+              desc: "डॉक्टर के लिए प्रश्न, अपने अवलोकन और लेबल जैसी दवाइयां लिखें — बिना किसी मेडिकल सलाह के।"
+            },
+            {
+              title: "चरण 3: चुनें और 1 पेज प्रिंट करें",
+              desc: "केवल मेमोरी में। हैंडओवर के लिए चुने गए आइटम प्रिंट या PDF में सहेजें।"
+            }
+          ],
+          footerReview: "Care Passport v0.2.1 · सार्वजनिक FREE BETA ऑफलाइन संस्करण (केवल काल्पनिक डेमो डेटा) · मूल भाषा समीक्षा लंबित है (verified native language review pending)।",
+          footerEmergency: "चिकित्सकीय देखभाल का विकल्प नहीं; कोई आपातकालीन अलर्ट नहीं। आपातकाल में स्थानीय सेवाओं से संपर्क करें।"
+        }
+      };
+
+      /* ================================================================
+         Memory-Only State (ZERO localStorage / sessionStorage / cookies)
+         ================================================================ */
+      function createSyntheticData() {
+        return {
+          appointments: [
+            {
+              id: "appt-1",
+              clinic: "คลินิกตัวอย่าง A (Demo Clinic A)",
+              date: "2027-01-12",
+              time: "09:30",
+              place: "อาคารตัวอย่าง ชั้น 2 ห้อง 201 (สมมติ)",
+              bring: [
+                { text: "แว่นตาอ่านหนังสือ", checked: false },
+                { text: "สมุดจดคำถาม", checked: false },
+                { text: "ขวดยาตัวอย่าง (ถ้ามี)", checked: false }
+              ],
+              selected: true
+            },
+            {
+              id: "appt-2",
+              clinic: "ศูนย์สุขภาพชุมชนตัวอย่าง (Demo Health Center)",
+              date: "2027-02-04",
+              time: "14:00",
+              place: "ห้องตรวจผู้สูงอายุ (สมมติ)",
+              bring: [
+                { text: "ผ้าคลุมไหล่", checked: false },
+                { text: "น้ำดื่ม", checked: false },
+                { text: "ใบสรุป Care Passport", checked: false }
+              ],
+              selected: true
+            }
+          ],
+          questions: [
+            {
+              id: "q-1",
+              text: "ต้องการถามว่าอาการนอนหลับสั้นลงช่วงนี้ควรสังเกตอะไรเพิ่มบ้าง (ตัวอย่าง)",
+              extra: "",
+              selected: true
+            },
+            {
+              id: "q-2",
+              text: "ขอคำแนะนำเรื่องตารางเดินเล่นเบาๆ ประจำวัน (ตัวอย่าง)",
+              extra: "",
+              selected: true
+            }
+          ],
+          observations: [
+            {
+              id: "obs-1",
+              text: "ช่วงเช้าตื่นเวลา 05:30 รู้สึกสดชื่นดี (ตัวอย่าง)",
+              extra: "",
+              selected: true
+            }
+          ],
+          meds: [
+            {
+              id: "med-1",
+              text: "ยาเม็ดสีขาว (ตัวอย่าง — จดตามซอง)",
+              extra: "ระบุบนซองตัวอย่าง: หลังอาหารเช้า (ไม่ปรับขนาดเอง)",
+              selected: false
+            },
+            {
+              id: "med-2",
+              text: "วิตามินตัวอย่าง B (ตัวอย่าง — จดตามซอง)",
+              extra: "ระบุบนซองตัวอย่าง: ก่อนนอน (ข้อมูลสมมติ)",
+              selected: false
+            }
+          ]
+        };
+      }
+
+      var state = {
+        lang: "th",
+        largeText: false,
+        highContrast: false,
+        currentView: "home",
+        notesTab: "questions",
+        onboardingVisible: true,
+        onboardingStep: 0,
+        handoverLabel: "",
+        nextId: 100,
+        data: createSyntheticData()
+      };
+
+      /* ================================================================
+         Helpers
+         ================================================================ */
+      function t(key, vars) {
+        var pack = I18N[state.lang] || I18N.th;
+        var val = pack[key] !== undefined ? pack[key] : (I18N.th[key] || key);
+        if (typeof val === "string" && vars) {
+          Object.keys(vars).forEach(function (k) {
+            val = val.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+          });
+        }
+        return val;
+      }
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "class") {
+              node.className = attrs[k];
+            } else if (k === "text") {
+              node.textContent = attrs[k];
+            } else if (k.indexOf("on") === 0 && typeof attrs[k] === "function") {
+              node.addEventListener(k.slice(2), attrs[k]);
+            } else if (attrs[k] !== null && attrs[k] !== undefined) {
+              node.setAttribute(k, String(attrs[k]));
+            }
+          });
+        }
+        if (children) {
+          children.forEach(function (c) {
+            if (c) node.appendChild(c);
+          });
+        }
+        return node;
+      }
+
+      var statusTimer = null;
+      function showStatus(msg) {
+        var bar = $("status-bar");
+        bar.textContent = msg;
+        bar.classList.add("visible");
+        if (statusTimer) clearTimeout(statusTimer);
+        statusTimer = setTimeout(function () {
+          bar.classList.remove("visible");
+        }, 3200);
+      }
+
+      function isValidIsoDate(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+        var parts = str.split("-");
+        var y = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10);
+        var d = parseInt(parts[2], 10);
+        if (y < 1900 || y > 2150 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+        var dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+      }
+
+      function isValidTime(str) {
+        if (!str) return true;
+        return /^([01]\d|2[0-3]):[0-5]\d$/.test(str);
+      }
+
+      function getSelectedCount() {
+        var d = state.data;
+        var count = 0;
+        d.appointments.forEach(function (x) { if (x.selected) count++; });
+        d.questions.forEach(function (x) { if (x.selected) count++; });
+        d.observations.forEach(function (x) { if (x.selected) count++; });
+        d.meds.forEach(function (x) { if (x.selected) count++; });
+        return count;
+      }
+
+      function todayIso() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        var d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function svgIcon(pathMarkup, size) {
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("width", String(size || 20));
+        svg.setAttribute("height", String(size || 20));
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2.2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = pathMarkup;
+        return svg;
+      }
+
+      /* ================================================================
+         Confirmation Dialog
+         ================================================================ */
+      var pendingConfirm = null;
+      var lastTriggerEl = null;
+
+      function openConfirm(title, message, okLabel, onConfirm, triggerEl) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        pendingConfirm = onConfirm;
+        $("confirm-title").textContent = title;
+        $("confirm-message").textContent = message;
+        $("confirm-ok").textContent = okLabel;
+        $("confirm-cancel").textContent = t("btnCancel");
+        var dlg = $("confirm-dialog");
+        if (typeof dlg.showModal === "function") {
+          dlg.showModal();
+        } else {
+          dlg.setAttribute("open", "");
+        }
+        $("confirm-cancel").focus();
+      }
+
+      function closeConfirm() {
+        var dlg = $("confirm-dialog");
+        if (typeof dlg.close === "function" && dlg.open) {
+          dlg.close();
+        } else {
+          dlg.removeAttribute("open");
+        }
+        pendingConfirm = null;
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+        }
+      }
+
+      $("confirm-cancel").addEventListener("click", closeConfirm);
+      $("confirm-ok").addEventListener("click", function () {
+        var fn = pendingConfirm;
+        closeConfirm();
+        if (typeof fn === "function") fn();
+      });
+      $("confirm-dialog").addEventListener("cancel", function (e) {
+        e.preventDefault();
+        closeConfirm();
+      });
+
+      /* ================================================================
+         Rendering Functions
+         ================================================================ */
+      function renderTranslations() {
+        document.documentElement.lang = state.lang;
+        $("skip-link").textContent = t("skipLink");
+        $("demo-badge").textContent = t("demoBadge");
+        $("lbl-text-size").textContent = t("lblTextSize");
+        $("lbl-contrast").textContent = t("lblContrast");
+        $("banner-title").textContent = t("bannerTitle");
+        $("banner-body").textContent = t("bannerBody");
+
+        $("home-title").textContent = t("homeTitle");
+        $("home-subtitle").textContent = t("homeSubtitle");
+        $("card1-title").textContent = t("card1Title");
+        $("card1-desc").textContent = t("card1Desc");
+        $("card1-cta").textContent = t("card1Cta");
+        $("card2-title").textContent = t("card2Title");
+        $("card2-desc").textContent = t("card2Desc");
+        $("card2-cta").textContent = t("card2Cta");
+        $("card3-title").textContent = t("card3Title");
+        $("card3-desc").textContent = t("card3Desc");
+        $("card3-cta").textContent = t("card3Cta");
+
+        $("safety-heading").textContent = t("safetyHeading");
+        $("safety-1").textContent = t("safety1");
+        $("safety-2").textContent = t("safety2");
+        $("safety-3").textContent = t("safety3");
+        $("safety-4").textContent = t("safety4");
+        $("lbl-clear-demo").textContent = t("lblClearDemo");
+        $("lbl-show-onboarding").textContent = t("lblShowOnboarding");
+
+        var backs = document.querySelectorAll(".lbl-back");
+        for (var i = 0; i < backs.length; i++) backs[i].textContent = t("lblBack");
+        var nopii = document.querySelectorAll(".lbl-no-pii");
+        for (var j = 0; j < nopii.length; j++) nopii[j].textContent = t("lblNoPii");
+
+        $("appt-title").textContent = t("apptTitle");
+        $("appt-subtitle").textContent = t("apptSubtitle");
+        $("lbl-new-appt").textContent = t("lblNewAppt");
+        $("lbl-appt-clinic").textContent = t("lblApptClinic");
+        $("lbl-appt-date").textContent = t("lblApptDate");
+        $("lbl-appt-time").textContent = t("lblApptTime");
+        $("lbl-appt-place").textContent = t("lblApptPlace");
+        $("lbl-appt-bring").textContent = t("lblApptBring");
+        $("btn-save-appt").textContent = t("btnSaveAppt");
+        $("btn-cancel-appt").textContent = t("btnCancel");
+
+        $("notes-title").textContent = t("notesTitle");
+        $("notes-subtitle").textContent = t("notesSubtitle");
+        $("lbl-tab-questions").textContent = t("tabQuestions");
+        $("lbl-tab-observations").textContent = t("tabObservations");
+        $("lbl-tab-meds").textContent = t("tabMeds");
+        $("lbl-med-disclaimer").textContent = t("medDisclaimer");
+        $("btn-save-note").textContent = t("btnSave");
+        $("btn-cancel-note").textContent = t("btnCancel");
+
+        $("summary-title").textContent = t("summaryTitle");
+        $("summary-subtitle").textContent = t("summarySubtitle");
+        $("print-privacy-title").textContent = t("printPrivacyTitle");
+        $("print-privacy-body").textContent = t("printPrivacyBody");
+        $("lbl-select-heading").textContent = t("lblSelectHeading");
+        $("btn-select-all").textContent = t("btnSelectAll");
+        $("btn-select-none").textContent = t("btnSelectNone");
+        $("lbl-handover-label").textContent = t("lblHandoverLabel");
+        $("lbl-print-pdf").textContent = t("lblPrintPdf");
+        $("lbl-preview-heading").textContent = t("lblPreviewHeading");
+
+        $("footer-review").textContent = t("footerReview");
+        $("footer-emergency").textContent = t("footerEmergency");
+
+        // Language active state
+        var langBtns = document.querySelectorAll("[data-lang]");
+        for (var k = 0; k < langBtns.length; k++) {
+          langBtns[k].setAttribute("aria-pressed", langBtns[k].getAttribute("data-lang") === state.lang ? "true" : "false");
+        }
+      }
+
+      function renderCounts() {
+        $("card1-count").textContent = t("card1Count", { n: state.data.appointments.length });
+        $("card2-count").textContent = t("card2Count", {
+          q: state.data.questions.length + state.data.observations.length,
+          m: state.data.meds.length
+        });
+        $("card3-count").textContent = t("card3Count", { n: getSelectedCount() });
+      }
+
+      function renderOnboarding() {
+        var sec = $("onboarding-section");
+        if (!state.onboardingVisible || state.currentView !== "home") {
+          sec.hidden = true;
+          return;
+        }
+        sec.hidden = false;
+        var steps = t("onboarding");
+        var step = steps[state.onboardingStep] || steps[0];
+        $("onboarding-step-label").textContent = t("onboardingStepLabel", { n: state.onboardingStep + 1 });
+        $("onboarding-title").textContent = step.title;
+        $("onboarding-desc").textContent = step.desc;
+        $("onboarding-next-btn").textContent = state.onboardingStep < 2 ? t("onboardingNext") : t("onboardingDone");
+        $("onboarding-skip-btn").textContent = t("onboardingSkip");
+
+        for (var i = 1; i <= 3; i++) {
+          var dot = $("dot-" + i);
+          if (i === state.onboardingStep + 1) dot.classList.add("active");
+          else dot.classList.remove("active");
+        }
+
+        var iconWrap = $("onboarding-icon");
+        iconWrap.innerHTML = "";
+        var iconPaths = [
+          '<rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>',
+          '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line>',
+          '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>'
+        ];
+        iconWrap.appendChild(svgIcon(iconPaths[state.onboardingStep], 28));
+      }
+
+      function renderAppointments() {
+        var list = $("appt-list");
+        list.innerHTML = "";
+        var items = state.data.appointments;
+        if (!items.length) {
+          list.appendChild(el("div", { class: "empty-state", text: t("emptyAppts") }));
+          return;
+        }
+        items.forEach(function (appt) {
+          var metaChildren = [
+            el("span", {}, [
+              svgIcon('<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line>', 18),
+              document.createTextNode(appt.date)
+            ])
+          ];
+          if (appt.time) {
+            metaChildren.push(el("span", {}, [
+              svgIcon('<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline>', 18),
+              document.createTextNode(appt.time)
+            ]));
+          }
+          if (appt.place) {
+            metaChildren.push(el("span", {}, [
+              svgIcon('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>', 18),
+              document.createTextNode(appt.place)
+            ]));
+          }
+
+          var cardChildren = [
+            el("h3", { text: appt.clinic }),
+            el("div", { class: "item-meta" }, metaChildren)
+          ];
+
+          if (appt.bring && appt.bring.length) {
+            cardChildren.push(el("div", { class: "text-muted", style: "font-size:0.84rem;font-weight:700;", text: t("bringHeading") }));
+            var ul = el("ul", { class: "bring-list" });
+            appt.bring.forEach(function (b, idx) {
+              var cb = el("input", {
+                type: "checkbox",
+                id: "bring-" + appt.id + "-" + idx
+              });
+              cb.checked = !!b.checked;
+              var span = el("span", { class: b.checked ? "bring-done" : "", text: b.text });
+              cb.addEventListener("change", function () {
+                b.checked = cb.checked;
+                span.className = b.checked ? "bring-done" : "";
+              });
+              var lbl = el("label", { class: "bring-label", for: cb.id }, [cb, span]);
+              ul.appendChild(el("li", {}, [lbl]));
+            });
+            cardChildren.push(ul);
+          }
+
+          var editBtn = el("button", {
+            type: "button",
+            class: "btn btn-chip",
+            onclick: function () { openApptForm(appt); }
+          }, [
+            svgIcon('<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>', 18),
+            el("span", { text: t("btnEdit") })
+          ]);
+
+          var delBtn = el("button", {
+            type: "button",
+            class: "btn btn-chip btn-danger",
+            onclick: function (ev) {
+              openConfirm(
+                t("confirmTitleDelete"),
+                t("confirmDeleteAppt"),
+                t("confirmDeleteOk"),
+                function () {
+                  state.data.appointments = state.data.appointments.filter(function (x) { return x.id !== appt.id; });
+                  renderAll();
+                  showStatus(t("statusDeleted"));
+                },
+                ev.currentTarget
+              );
+            }
+          }, [
+            svgIcon('<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>', 18),
+            el("span", { text: t("btnDelete") })
+          ]);
+
+          cardChildren.push(el("div", { class: "item-actions" }, [editBtn, delBtn]));
+          list.appendChild(el("article", { class: "item-card" }, cardChildren));
+        });
+      }
+
+      function renderNotes() {
+        var tab = state.notesTab;
+        var tabBtns = document.querySelectorAll("[data-tab]");
+        for (var i = 0; i < tabBtns.length; i++) {
+          var active = tabBtns[i].getAttribute("data-tab") === tab;
+          tabBtns[i].setAttribute("aria-selected", active ? "true" : "false");
+        }
+        $("notes-panel").setAttribute("aria-labelledby", "tab-" + tab);
+        $("med-disclaimer").hidden = tab !== "meds";
+        $("note-extra-field").hidden = tab !== "meds";
+
+        if (tab === "questions") {
+          $("lbl-new-note").textContent = t("btnNewQuestion");
+          $("lbl-note-text").textContent = t("lblNoteTextQuestion");
+        } else if (tab === "observations") {
+          $("lbl-new-note").textContent = t("btnNewObservation");
+          $("lbl-note-text").textContent = t("lblNoteTextObs");
+        } else {
+          $("lbl-new-note").textContent = t("btnNewMed");
+          $("lbl-note-text").textContent = t("lblNoteTextMed");
+          $("lbl-note-extra").textContent = t("lblNoteExtraMed");
+        }
+
+        var list = $("notes-list");
+        list.innerHTML = "";
+        var items = state.data[tab];
+        if (!items.length) {
+          list.appendChild(el("div", { class: "empty-state", text: t("emptyNotes") }));
+          return;
+        }
+        items.forEach(function (item) {
+          var children = [el("p", { class: "item-body", text: item.text })];
+          if (item.extra) {
+            children.push(el("p", { class: "text-muted", style: "margin:0 0 8px;font-size:0.86rem;overflow-wrap:anywhere;", text: item.extra }));
+          }
+          var editBtn = el("button", {
+            type: "button",
+            class: "btn btn-chip",
+            onclick: function () { openNoteForm(item); }
+          }, [
+            svgIcon('<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>', 18),
+            el("span", { text: t("btnEdit") })
+          ]);
+          var delBtn = el("button", {
+            type: "button",
+            class: "btn btn-chip btn-danger",
+            onclick: function (ev) {
+              openConfirm(
+                t("confirmTitleDelete"),
+                t("confirmDeleteNote"),
+                t("confirmDeleteOk"),
+                function () {
+                  state.data[tab] = state.data[tab].filter(function (x) { return x.id !== item.id; });
+                  renderAll();
+                  showStatus(t("statusDeleted"));
+                },
+                ev.currentTarget
+              );
+            }
+          }, [
+            svgIcon('<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>', 18),
+            el("span", { text: t("btnDelete") })
+          ]);
+          children.push(el("div", { class: "item-actions" }, [editBtn, delBtn]));
+          list.appendChild(el("article", { class: "item-card" }, children));
+        });
+      }
+
+      function renderSummary() {
+        var selContainer = $("selection-container");
+        selContainer.innerHTML = "";
+
+        var groups = [
+          { key: "appointments", title: t("sheetAppts"), getLabel: function (x) { return x.clinic; }, getSub: function (x) { return [x.date, x.time, x.place].filter(Boolean).join(" · "); } },
+          { key: "questions", title: t("sheetQuestions"), getLabel: function (x) { return x.text; }, getSub: function () { return ""; } },
+          { key: "observations", title: t("sheetObs"), getLabel: function (x) { return x.text; }, getSub: function () { return ""; } },
+          { key: "meds", title: t("sheetMeds"), getLabel: function (x) { return x.text; }, getSub: function (x) { return x.extra || ""; } }
+        ];
+
+        groups.forEach(function (g) {
+          var items = state.data[g.key];
+          if (!items.length) return;
+          selContainer.appendChild(el("div", { style: "font-weight:700;font-size:0.9rem;color:var(--sage);margin:10px 0 4px;", text: g.title }));
+          items.forEach(function (item) {
+            var cb = el("input", { type: "checkbox", id: "sel-" + item.id });
+            cb.checked = !!item.selected;
+            cb.addEventListener("change", function () {
+              item.selected = cb.checked;
+              renderPrintSheet();
+              renderCounts();
+            });
+            var textBox = el("span", { class: "select-text" }, [
+              el("span", { text: g.getLabel(item) })
+            ]);
+            var sub = g.getSub(item);
+            if (sub) textBox.appendChild(el("span", { class: "select-sub", text: sub }));
+            var lbl = el("label", { class: "select-label", for: cb.id }, [cb, textBox]);
+            selContainer.appendChild(el("div", { class: "select-item" }, [lbl]));
+          });
+        });
+
+        $("handover-label").value = state.handoverLabel;
+        renderPrintSheet();
+      }
+
+      function renderPrintSheet() {
+        var sheet = $("print-sheet");
+        sheet.innerHTML = "";
+
+        var headerLeft = el("div", {}, [
+          el("h2", { class: "sheet-title", text: t("sheetTitle") }),
+          el("div", { class: "sheet-meta", text: t("sheetDate") + " " + todayIso() + (state.handoverLabel ? " · " + t("sheetLabelPrefix") + " " + state.handoverLabel : "") })
+        ]);
+        var headerRight = el("span", { class: "sheet-badge", text: t("sheetBadge") });
+        sheet.appendChild(el("div", { class: "sheet-header" }, [headerLeft, headerRight]));
+
+        var selAppts = state.data.appointments.filter(function (x) { return x.selected; });
+        var selQ = state.data.questions.filter(function (x) { return x.selected; });
+        var selObs = state.data.observations.filter(function (x) { return x.selected; });
+        var selMeds = state.data.meds.filter(function (x) { return x.selected; });
+
+        var totalSelected = selAppts.length + selQ.length + selObs.length + selMeds.length;
+        $("btn-print-pdf").disabled = totalSelected === 0;
+        $("print-empty-warning").hidden = totalSelected > 0;
+        $("print-empty-warning").textContent = t("printEmptyWarn");
+
+        if (totalSelected === 0) {
+          sheet.appendChild(el("p", { class: "text-muted", text: t("sheetEmptySelected") }));
+        } else {
+          if (selAppts.length) {
+            var ulA = el("ul", { class: "sheet-list" });
+            selAppts.forEach(function (a) {
+              var line = a.date + (a.time ? " " + a.time : "") + " — " + a.clinic + (a.place ? " (" + a.place + ")" : "");
+              var li = el("li", {}, [el("strong", { text: line })]);
+              if (a.bring && a.bring.length) {
+                var bringText = a.bring.map(function (b) { return (b.checked ? "☑ " : "☐ ") + b.text; }).join(", ");
+                li.appendChild(el("div", { style: "font-size:0.84rem;color:#3D5166;", text: t("bringHeading") + " " + bringText }));
+              }
+              ulA.appendChild(li);
+            });
+            sheet.appendChild(el("section", { class: "sheet-section" }, [el("h3", { text: t("sheetAppts") }), ulA]));
+          }
+
+          if (selQ.length) {
+            var ulQ = el("ul", { class: "sheet-list" });
+            selQ.forEach(function (q) { ulQ.appendChild(el("li", { text: q.text })); });
+            sheet.appendChild(el("section", { class: "sheet-section" }, [el("h3", { text: t("sheetQuestions") }), ulQ]));
+          }
+
+          if (selObs.length) {
+            var ulO = el("ul", { class: "sheet-list" });
+            selObs.forEach(function (o) { ulO.appendChild(el("li", { text: o.text })); });
+            sheet.appendChild(el("section", { class: "sheet-section" }, [el("h3", { text: t("sheetObs") }), ulO]));
+          }
+
+          if (selMeds.length) {
+            var ulM = el("ul", { class: "sheet-list" });
+            selMeds.forEach(function (m) {
+              ulM.appendChild(el("li", { text: m.text + (m.extra ? " — " + m.extra : "") }));
+            });
+            sheet.appendChild(el("section", { class: "sheet-section" }, [el("h3", { text: t("sheetMeds") }), ulM]));
+          }
+        }
+
+        // Blank notes space for doctor visit / caregiver handover
+        var hw = el("div", { class: "handwrite-box" }, [
+          el("div", { style: "font-weight:700;font-size:0.86rem;margin-bottom:4px;", text: t("sheetNotesBox") }),
+          el("div", { class: "handwrite-line" }),
+          el("div", { class: "handwrite-line" }),
+          el("div", { class: "handwrite-line" })
+        ]);
+        sheet.appendChild(hw);
+
+        sheet.appendChild(el("div", { class: "sheet-footer", text: t("sheetFooter") }));
+      }
+
+      function renderViewVisibility() {
+        var views = ["home", "appointments", "notes", "summary"];
+        views.forEach(function (v) {
+          var node = $("view-" + v);
+          if (v === state.currentView) node.classList.add("active");
+          else node.classList.remove("active");
+        });
+      }
+
+      function renderAll() {
+        renderTranslations();
+        renderViewVisibility();
+        renderOnboarding();
+        renderCounts();
+        renderAppointments();
+        renderNotes();
+        renderSummary();
+      }
+
+      function navigate(viewName) {
+        state.currentView = viewName;
+        $("appt-form").hidden = true;
+        $("note-form").hidden = true;
+        renderViewVisibility();
+        renderOnboarding();
+        if (viewName === "summary") renderSummary();
+        window.scrollTo(0, 0);
+        $("main-content").focus();
+      }
+
+      /* ================================================================
+         Forms: Appointments
+         ================================================================ */
+      function clearApptErrors() {
+        ["err-appt-clinic", "err-appt-date", "err-appt-time"].forEach(function (id) {
+          $(id).hidden = true;
+          $(id).textContent = "";
+        });
+      }
+
+      function openApptForm(existing) {
+        clearApptErrors();
+        var form = $("appt-form");
+        form.hidden = false;
+        if (existing) {
+          $("appt-form-heading").textContent = t("apptFormEdit");
+          $("appt-edit-id").value = existing.id;
+          $("appt-clinic").value = existing.clinic;
+          $("appt-date").value = existing.date;
+          $("appt-time").value = existing.time || "";
+          $("appt-place").value = existing.place || "";
+          $("appt-bring").value = (existing.bring || []).map(function (b) { return b.text; }).join("\n");
+        } else {
+          $("appt-form-heading").textContent = t("apptFormNew");
+          $("appt-edit-id").value = "";
+          $("appt-clinic").value = "";
+          $("appt-date").value = "";
+          $("appt-time").value = "";
+          $("appt-place").value = "";
+          $("appt-bring").value = "";
+        }
+        $("appt-clinic").focus();
+      }
+
+      $("btn-new-appt").addEventListener("click", function () { openApptForm(null); });
+      $("btn-cancel-appt").addEventListener("click", function () {
+        $("appt-form").hidden = true;
+        clearApptErrors();
+        $("btn-new-appt").focus();
+      });
+
+      $("appt-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearApptErrors();
+        var clinic = $("appt-clinic").value.trim();
+        var date = $("appt-date").value.trim();
+        var time = $("appt-time").value.trim();
+        var place = $("appt-place").value.trim();
+        var bringRaw = $("appt-bring").value;
+        var hasErr = false;
+
+        if (!clinic) {
+          $("err-appt-clinic").textContent = t("errClinicReq");
+          $("err-appt-clinic").hidden = false;
+          hasErr = true;
+        }
+        if (!date) {
+          $("err-appt-date").textContent = t("errDateReq");
+          $("err-appt-date").hidden = false;
+          hasErr = true;
+        } else if (!isValidIsoDate(date)) {
+          $("err-appt-date").textContent = t("errDateInvalid");
+          $("err-appt-date").hidden = false;
+          hasErr = true;
+        }
+        if (!isValidTime(time)) {
+          $("err-appt-time").textContent = t("errTimeInvalid");
+          $("err-appt-time").hidden = false;
+          hasErr = true;
+        }
+        if (hasErr) return;
+
+        var bringArr = bringRaw
+          .split(/[\n,]/)
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean)
+          .map(function (text) { return { text: text, checked: false }; });
+
+        var editId = $("appt-edit-id").value;
+        if (editId) {
+          state.data.appointments.forEach(function (a) {
+            if (a.id === editId) {
+              a.clinic = clinic;
+              a.date = date;
+              a.time = time;
+              a.place = place;
+              a.bring = bringArr;
+            }
+          });
+        } else {
+          state.nextId++;
+          state.data.appointments.push({
+            id: "appt-" + state.nextId,
+            clinic: clinic,
+            date: date,
+            time: time,
+            place: place,
+            bring: bringArr,
+            selected: true
+          });
+        }
+
+        $("appt-form").hidden = true;
+        renderAll();
+        showStatus(t("statusSaved"));
+        $("btn-new-appt").focus();
+      });
+
+      /* ================================================================
+         Forms: Notes / Questions / Observations / Meds
+         ================================================================ */
+      function clearNoteErrors() {
+        $("err-note-text").hidden = true;
+        $("err-note-text").textContent = "";
+      }
+
+      function openNoteForm(existing) {
+        clearNoteErrors();
+        var form = $("note-form");
+        form.hidden = false;
+        if (existing) {
+          $("note-form-heading").textContent = t("noteFormEdit");
+          $("note-edit-id").value = existing.id;
+          $("note-text").value = existing.text;
+          $("note-extra").value = existing.extra || "";
+        } else {
+          $("note-form-heading").textContent = t("noteFormNew");
+          $("note-edit-id").value = "";
+          $("note-text").value = "";
+          $("note-extra").value = "";
+        }
+        $("note-text").focus();
+      }
+
+      $("btn-new-note").addEventListener("click", function () { openNoteForm(null); });
+      $("btn-cancel-note").addEventListener("click", function () {
+        $("note-form").hidden = true;
+        clearNoteErrors();
+        $("btn-new-note").focus();
+      });
+
+      $("note-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearNoteErrors();
+        var text = $("note-text").value.trim();
+        var extra = state.notesTab === "meds" ? $("note-extra").value.trim() : "";
+        if (!text) {
+          $("err-note-text").textContent = t("errNoteReq");
+          $("err-note-text").hidden = false;
+          return;
+        }
+        var tab = state.notesTab;
+        var editId = $("note-edit-id").value;
+        if (editId) {
+          state.data[tab].forEach(function (item) {
+            if (item.id === editId) {
+              item.text = text;
+              item.extra = extra;
+            }
+          });
+        } else {
+          state.nextId++;
+          state.data[tab].push({
+            id: tab + "-" + state.nextId,
+            text: text,
+            extra: extra,
+            selected: tab !== "meds"
+          });
+        }
+        $("note-form").hidden = true;
+        renderAll();
+        showStatus(t("statusSaved"));
+        $("btn-new-note").focus();
+      });
+
+      /* ================================================================
+         Event Wiring
+         ================================================================ */
+      $("brand-link").addEventListener("click", function (e) {
+        e.preventDefault();
+        navigate("home");
+      });
+      $("go-appointments").addEventListener("click", function () { navigate("appointments"); });
+      $("go-notes").addEventListener("click", function () { navigate("notes"); });
+      $("go-summary").addEventListener("click", function () { navigate("summary"); });
+
+      var homeBtns = document.querySelectorAll("[data-go-home]");
+      for (var h = 0; h < homeBtns.length; h++) {
+        homeBtns[h].addEventListener("click", function () { navigate("home"); });
+      }
+
+      // Language Switcher
+      var langBtns = document.querySelectorAll("[data-lang]");
+      for (var l = 0; l < langBtns.length; l++) {
+        langBtns[l].addEventListener("click", function (e) {
+          var nextLang = e.currentTarget.getAttribute("data-lang");
+          if (I18N[nextLang]) {
+            state.lang = nextLang;
+            renderAll();
+            showStatus(t("statusLangChanged"));
+          }
+        });
+      }
+
+      // Large Text Toggle
+      $("toggle-text-size").addEventListener("click", function (e) {
+        state.largeText = !state.largeText;
+        document.documentElement.setAttribute("data-text-size", state.largeText ? "large" : "normal");
+        e.currentTarget.setAttribute("aria-pressed", state.largeText ? "true" : "false");
+      });
+
+      // High Contrast Toggle
+      $("toggle-contrast").addEventListener("click", function (e) {
+        state.highContrast = !state.highContrast;
+        document.documentElement.setAttribute("data-contrast", state.highContrast ? "high" : "normal");
+        e.currentTarget.setAttribute("aria-pressed", state.highContrast ? "true" : "false");
+      });
+
+      // Notes Tabs
+      var tabBtns = document.querySelectorAll("[data-tab]");
+      for (var tb = 0; tb < tabBtns.length; tb++) {
+        tabBtns[tb].addEventListener("click", function (e) {
+          state.notesTab = e.currentTarget.getAttribute("data-tab");
+          $("note-form").hidden = true;
+          clearNoteErrors();
+          renderNotes();
+        });
+      }
+
+      // Onboarding
+      $("onboarding-next-btn").addEventListener("click", function () {
+        if (state.onboardingStep < 2) {
+          state.onboardingStep++;
+          renderOnboarding();
+        } else {
+          state.onboardingVisible = false;
+          renderOnboarding();
+          $("go-appointments").focus();
+        }
+      });
+      $("onboarding-skip-btn").addEventListener("click", function () {
+        state.onboardingVisible = false;
+        renderOnboarding();
+        $("go-appointments").focus();
+      });
+      $("btn-show-onboarding").addEventListener("click", function () {
+        state.onboardingStep = 0;
+        state.onboardingVisible = true;
+        renderOnboarding();
+        window.scrollTo(0, 0);
+        $("onboarding-next-btn").focus();
+      });
+
+      // Clear Demo
+      $("btn-clear-demo").addEventListener("click", function (ev) {
+        openConfirm(
+          t("confirmTitleClear"),
+          t("confirmClearBody"),
+          t("confirmClearOk"),
+          function () {
+            state.data = {
+              appointments: [],
+              questions: [],
+              observations: [],
+              meds: []
+            };
+            state.handoverLabel = "";
+            renderAll();
+            showStatus(t("statusCleared"));
+          },
+          ev.currentTarget
+        );
+      });
+
+      // Summary selection & print
+      $("btn-select-all").addEventListener("click", function () {
+        ["appointments", "questions", "observations", "meds"].forEach(function (k) {
+          state.data[k].forEach(function (x) { x.selected = true; });
+        });
+        renderSummary();
+        renderCounts();
+      });
+      $("btn-select-none").addEventListener("click", function () {
+        ["appointments", "questions", "observations", "meds"].forEach(function (k) {
+          state.data[k].forEach(function (x) { x.selected = false; });
+        });
+        renderSummary();
+        renderCounts();
+      });
+      $("handover-label").addEventListener("input", function (e) {
+        state.handoverLabel = e.target.value;
+        renderPrintSheet();
+      });
+      $("btn-print-pdf").addEventListener("click", function () {
+        if (getSelectedCount() === 0) {
+          $("print-empty-warning").hidden = false;
+          return;
+        }
+        window.print();
+      });
+
+      // Initial Render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
